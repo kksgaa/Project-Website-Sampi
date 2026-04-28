@@ -49,25 +49,54 @@
             <p class="section-subtitle">Jelajahi setiap sudut keindahannya sebelum kamu datang langsung.</p>
 
             <div class="gallery" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
-                <?php
-                $galeriQuery = $conn->query("SELECT * FROM galeri ORDER BY id DESC");
-                if($galeriQuery->num_rows > 0) {
-                    while($row = $galeriQuery->fetch_assoc()) {
-                ?>
-                    <div class="gallery-item">
-                        <img src="img/<?php echo $row['nama_file']; ?>" alt="<?php echo $row['judul']; ?>" class="gallery-image">
-                        <div class="gallery-overlay">
-                            <h3 class="gallery-title"><?php echo $row['judul']; ?></h3>
-                            <p class="gallery-description"><?php echo $row['deskripsi']; ?></p>
-                        </div>
-                    </div>
-                <?php 
-                    }
-                } else {
-                    echo "<p style='text-align:center; grid-column:1/-1;'>Belum ada foto galeri.</p>";
-                }
-                ?>
+    <div class="gallery-item">
+        <img src="img/poto1.jpg" alt="Pos 3 Jalur Pendakian" class="gallery-image">
+        <div class="gallery-overlay">
+            <h3 class="gallery-title">Pos 3 Pendakian</h3>
+            <p class="gallery-description">Trek tanah di tengah rimbunnya pepohonan.</p>
+        </div>
+    </div>
+
+    <div class="gallery-item">
+        <img src="img/poto2.jpg" alt="Tanjakan Belum Sarapan" class="gallery-image">
+        <div class="gallery-overlay">
+            <h3 class="gallery-title">Tanjakan Ikonik</h3>
+            <p class="gallery-description">Siapkan fisik sebelum melewati tanjakan ini.</p>
+        </div>
+    </div>
+
+    <div class="gallery-item">
+        <img src="img/poto3.jpg" alt="Pos 4 Bukit Sampi" class="gallery-image">
+        <div class="gallery-overlay">
+            <h3 class="gallery-title">Area Pos 4</h3>
+            <p class="gallery-description">Ingat, bawa turun kembali sampahmu!</p>
+        </div>
+    </div>
+    
+    <div class="gallery-item">
+        <img src="img/poto4.jpg" alt="Lautan Awan Pagi Hari" class="gallery-image">
+        <div class="gallery-overlay">
+            <h3 class="gallery-title">Lautan Awan</h3>
+            <p class="gallery-description">Pesona magis di ketinggian 441 mdpl.</p>
+        </div>
+    </div>
+
+    <div class="gallery-item">
+        <img src="img/poto5.jpg" alt="Plang Puncak Sampi 441 MDPL" class="gallery-image">
+        <div class="gallery-overlay">
+            <h3 class="gallery-title">Puncak Sampi</h3>
+            <p class="gallery-description">Titik tertinggi dengan pemandangan tanpa batas.</p>
+        </div>
+    </div>
+
+        <div class="gallery-item">
+            <img src="img/poto6.jpg" alt="Sunrise di Puncak" class="gallery-image">
+            <div class="gallery-overlay">
+                <h3 class="gallery-title">Sunrise Syahdu</h3>
+                <p class="gallery-description">Semburat senja menyapa lautan awan.</p>
             </div>
+        </div>
+    </div>
         </div>
     </section>
     
