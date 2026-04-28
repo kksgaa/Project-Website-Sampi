@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { 
+    font-family: 'Poppins', sans-serif; 
+    scroll-behavior: smooth;
+    color: #333;
+}
+
+h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+/* ==================== NAVBAR ==================== */
+.navbar {
+    position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px);
+    border-radius: 50px; padding: 12px 30px; z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); transition: all 0.3s ease;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+.navbar.scrolled { top: 10px; padding: 10px 25px; box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1); }
+.nav-container { display: flex; align-items: center; gap: 30px; }
+.nav-menu { display: flex; list-style: none; gap: 25px; }
+.nav-link {
+    text-decoration: none; color: #1a3c34; font-size: 0.95rem; font-weight: 500;
+    transition: color 0.3s ease; text-transform: uppercase; letter-spacing: 1px;
+}
+
+/* ==================== BERANDA (HERO) ==================== */
+.hero { position: relative; width: 100%; height: 100vh; display: flex; align-items: center; overflow: hidden; justify-content: center; text-align: center; }
+.hero-background { position: absolute; inset: 0; background: url('img/hero-background.jpg') center/cover no-repeat; z-index: 1; transform: scale(1.05); }
+.hero-overlay { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.3); z-index: 2; }
+.mist-effect { position: absolute; bottom: 0; left: 0; width: 100%; height: 200px; background: linear-gradient(to top, #fdfdfd, transparent); z-index: 3; pointer-events: none; }
+.hero-content { position: relative; z-index: 4; padding: 0 20px; max-width: 800px; margin-top: 50px; }
+.hero-title { font-size: clamp(3.5rem, 8vw, 6rem); font-weight: 700; color: #fff; line-height: 1.1; margin-bottom: 20px; text-shadow: 2px 4px 15px rgba(0,0,0,0.4); cursor: default; user-select: none; }
+.hero-intro { font-size: 1.1rem; color: #fdfdfd; line-height: 1.8; text-shadow: 1px 2px 5px rgba(0,0,0,0.5); font-weight: 300; }
+
+/* ==================== SECTIONS (UMUM) ==================== */
+.section-title { font-size: 2.5rem; color: #1a3c34; margin-bottom: 10px; text-align: center; font-weight: 700; }
+.section-subtitle { font-size: 1rem; color: #666; margin-bottom: 50px; text-align: center; font-weight: 300; }
+
+/* ==================== BERANDA CONTENT BARU ==================== */
+.features-section { padding: 80px 20px; background: linear-gradient(180deg, #fdfdfd 0%, #f0f4f0 100%); }
+.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1100px; margin: 0 auto; text-align: center; }
+.feature-card { background: rgba(255,255,255,0.6); padding: 40px 20px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.5); transition: transform 0.3s ease; }
+.feature-card:hover { transform: translateY(-10px); }
+.feature-icon { font-size: 2.5rem; margin-bottom: 20px; display: block; }
+.feature-card h3 { color: #1a3c34; margin-bottom: 15px; font-size: 1.3rem; }
+.feature-card p { color: #555; font-size: 0.95rem; line-height: 1.6; }
+
+/* ==================== GALLERY (3 GAMBAR BERANDA) ==================== */
+.gallery-section { padding: 60px 20px; background: #f0f4f0; }
+.gallery-container { max-width: 1100px; margin: 0 auto; }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.gallery-item { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 5; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+.gallery-image { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.gallery-item:hover .gallery-image { transform: scale(1.1); }
+.gallery-overlay { position: absolute; bottom: 0; left: 0; width: 100%; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); padding: 40px 20px 20px; transform: translateY(20px); opacity: 0; transition: all 0.4s ease; }
+.gallery-item:hover .gallery-overlay { transform: translateY(0); opacity: 1; }
+.gallery-title { color: #fff; font-size: 1.4rem; margin-bottom: 5px; }
+.gallery-description { color: #eee; font-size: 0.9rem; font-family: 'Poppins', sans-serif; }
+
+/* ==================== BACKGROUNDS MENARIK PER HALAMAN ==================== */
+.page-bg-about { background: radial-gradient(circle at top right, #e8f0e8, #fdfdfd); min-height: 100vh; }
+.page-bg-review { background: radial-gradient(circle at top left, #fdfdfd, #eef2eb); min-height: 100vh; }
+
+/* ==================== HALAMAN TENTANG ==================== */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; max-width: 1100px; margin: 0 auto; padding: 120px 20px 60px; }
+.about-text-content h2 { font-size: 2.8rem; color: #1a3c34; margin-bottom: 20px; }
+.about-text { font-size: 1rem; color: #555; line-height: 1.8; margin-bottom: 15px; text-align: justify; }
+.about-stats { display: flex; gap: 40px; margin-top: 30px; border-top: 1px solid #ddd; padding-top: 20px; }
+.stat-item h3 { font-size: 2.2rem; color: #4a7c59; }
+.stat-item p { font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+
+/* ==================== PERBAIKAN FAQ ACCORDION ==================== */
+/* ==================== FAQ STYLE SESUAI GAMBAR ==================== */
+#faq-accordion {
+    margin-top: 20px;
+    text-align: center;
+}
+
+/* Kotak Judul (Tombol Abu-abu) */
+#faq-accordion .ui-accordion-header {
+    background: #f1f5f1 !important; /* Abu-abu kehijauan sangat muda */
+    border: none !important;
+    color: #2d5016 !important; /* Hijau tua sesuai gambar */
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    padding: 15px 20px !important;
+    margin-top: 10px !important;
+    border-radius: 8px !important;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+    outline: none;
+}
+
+
+/* Saat Aktif/Terbuka (Warna Hijau Tua) */
+#faq-accordion .ui-accordion-header.ui-state-active {
+    background: #3e5c32 !important; /* Hijau tua sesuai gambar saat diklik */
+    color: #ffffff !important;
+    border-radius: 8px 8px 0 0 !important;
+}
+
+#faq-accordion .ui-accordion-header.ui-state-active::before {
+    transform: rotate(90deg);
+    color: #fff;
+}
+
+/* Kotak Jawaban (Putih) */
+#faq-accordion .ui-accordion-content {
+    background: #ffffff !important;
+    border: 1px solid #f1f5f1 !important;
+    border-top: none !important;
+    padding: 30px !important;
+    color: #555;
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.8;
+    border-radius: 0 0 8px 8px !important;
+    text-align: center;
+}
+
+/* ==================== REVIEW / ULASAN ==================== */
+.review-form-card { background: #fff; max-width: 600px; margin: 120px auto 60px; padding: 50px; border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.06); position: relative; border: 1px solid #eee; }
+.icon-top { width: 70px; height: 70px; background: #1a3c34; color: #fff; font-size: 28px; display: flex; align-items: center; justify-content: center; border-radius: 50%; margin: -85px auto 20px; box-shadow: 0 8px 20px rgba(26, 60, 52, 0.3); }
+.form-group { margin-bottom: 25px; }
+.form-group label { display: block; font-weight: 600; color: #333; margin-bottom: 8px; font-size: 0.95rem; }
+.form-group input, .form-group textarea { width: 100%; padding: 14px 18px; border: 1px solid #ddd; border-radius: 10px; font-family: inherit; transition: border-color 0.3s; background: #fcfcfc; }
+.form-group input:focus, .form-group textarea:focus { outline: none; border-color: #4a7c59; background: #fff; }
+.star-rating-input { background: transparent; padding: 10px 0; border-radius: 8px; display: flex; gap: 10px; }
+.star-btn { background: none; border: none; cursor: pointer; transition: transform 0.2s; outline: none; }
+.star-btn:hover { transform: scale(1.15); }
+.star-btn svg { width: 40px; height: 40px; fill: #e0e0e0; transition: fill 0.2s; }
+.star-btn.hover-star svg { fill: #facc15 !important; }
+.star-btn.active-star svg { fill: #eab308 !important; }
+.btn-submit-review { width: 100%; padding: 16px; background: #ccc; color: #fff; border: none; border-radius: 10px; font-size: 1.1rem; font-weight: 600; cursor: not-allowed; transition: all 0.3s; font-family: 'Poppins'; }
+.btn-submit-review.active-btn { background: #1a3c34; cursor: pointer; }
+.btn-submit-review.active-btn:hover { background: #2d5016; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(45,80,22,0.3); }
+
+/* Ulasan Cards Display */
+.reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+.review-card { background: #fff; padding: 30px; border-radius: 16px; box-shadow: 0 5px 20px rgba(0,0,0,0.04); border: 1px solid #f0f0f0; }
+
+/* ==================== KONTAK (DARK GLASSMORPHISM) ==================== */
+.contact-page-body { background-color: #0a0f0d; color: #fff; min-height: 100vh; }
+.contact-bg { position: fixed; inset: 0; background-size: cover; background-position: center; z-index: -2; opacity: 0.8; }
+.contact-overlay { position: fixed; inset: 0; background: rgba(10, 15, 13, 0.75); backdrop-filter: blur(8px); z-index: -1; }
+.contact-hero-section { padding: 140px 20px 60px; max-width: 1100px; margin: 0 auto; }
+.contact-header { text-align: center; margin-bottom: 60px; }
+.contact-header h1 { font-size: 3rem; font-weight: 700; margin-bottom: 10px; color: #fff; }
+.contact-grid-container { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 50px; }
+.contact-form-wrapper { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); padding: 40px; border-radius: 20px; backdrop-filter: blur(10px); }
+.contact-form-wrapper h2 { margin-bottom: 30px; font-size: 1.8rem; color: #fff; }
+.contact-form-wrapper label { color: #ccc; }
+.contact-form-wrapper input, .contact-form-wrapper textarea { background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); color: #fff; }
+.contact-form-wrapper input:focus, .contact-form-wrapper textarea:focus { border-color: #00c99f; }
+.whatsapp-submit-btn { width: 100%; background: #00c99f; color: #fff; border: none; padding: 16px; font-size: 1.1rem; font-weight: 600; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: 0.3s; font-family: 'Poppins'; }
+.whatsapp-submit-btn:hover { background: #00b38d; transform: translateY(-2px); }
+.contact-info-wrapper { display: flex; flex-direction: column; gap: 20px; }
+.info-card { display: flex; align-items: center; gap: 20px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); padding: 25px; border-radius: 16px; backdrop-filter: blur(10px); }
+.info-icon { width: 50px; height: 50px; background: rgba(255, 255, 255, 0.08); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+.info-card h4 { color: #fff; font-family: 'Poppins'; font-size: 1rem; margin-bottom: 5px; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-menu { display: none; } /* Sederhana untuk mobile */
+    .hero-title { font-size: 3.5rem; }
+    .gallery, .about-grid, .contact-grid-container { grid-template-columns: 1fr; }
+    .about-text-content { text-align: center; }
+    .about-text { text-align: center; }
+    .about-stats { justify-content: center; }
+}
+
+/* JQuery UI Override */
+.ui-dialog { border-radius: 16px !important; border: none !important; box-shadow: 0 10px 40px rgba(0,0,0,0.2) !important; font-family: 'Poppins' !important; }
+.ui-dialog-titlebar { background: #1a3c34 !important; color: #fff !important; border: none !important; }
+.ui-dialog-buttonpane button { background: #1a3c34 !important; color: #fff !important; border: none !important; border-radius: 8px !important; }

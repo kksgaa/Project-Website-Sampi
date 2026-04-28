@@ -1,0 +1,132 @@
+<?php include 'koneksi.php'; ?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami - Bukit Sampi</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-bg-about">
+    
+    <nav class="navbar scrolled">
+        <div class="nav-container">
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Beranda</a></li>
+                <li class="nav-item"><a href="tentang.html" class="nav-link active">Tentang</a></li>
+                <li class="nav-item"><a href="review.html" class="nav-link">Ulasan</a></li>
+                <li class="nav-item"><a href="kontak.html" class="nav-link">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="about-grid">
+        <div class="about-text-content">
+            <h2>Tentang Bukit Sampi</h2>
+            <p class="about-text">
+                Lebih dari sekadar ketinggian 441 mdpl, Bukit Sampi adalah ruang bagi siapa saja yang ingin mencicipi kedamaian alam Kalimantan Timur tanpa harus menempuh medan yang ekstrem.
+            </p>
+            <p class="about-text">
+                Dari puncaknya, pengunjung dimanjakan dengan hamparan awan dan perbukitan hijau. Tempat ini adalah rumah bagi matahari terbit yang magis, sempurna untuk melepas penat dan mendekatkan diri dengan alam.
+            </p>
+            <div class="about-stats">
+                <div class="stat-item"><h3>441</h3><p>MDPL</p></div>
+                <div class="stat-item"><h3>1 - 2</h3><p>Jam pendakian</p></div>
+                <div class="stat-item"><h3>5</h3><p>Pos Istirahat</p></div>
+            </div>
+        </div>
+        <div class="about-image">
+            <img src="img/d.jpg" alt="Petualangan Sampi" style="border-radius: 20px; width: 100%; box-shadow: 0 15px 40px rgba(0,0,0,0.1);">
+        </div>
+    </section>
+
+    <section class="gallery-section" style="background: transparent;">
+        <div class="gallery-container">
+            <h2 class="section-title">Galeri Bukit Sampi</h2>
+            <p class="section-subtitle">Jelajahi setiap sudut keindahannya sebelum kamu datang langsung.</p>
+
+            <div class="gallery" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+                <?php
+                $galeriQuery = $conn->query("SELECT * FROM galeri ORDER BY id DESC");
+                if($galeriQuery->num_rows > 0) {
+                    while($row = $galeriQuery->fetch_assoc()) {
+                ?>
+                    <div class="gallery-item">
+                        <img src="img/<?php echo $row['nama_file']; ?>" alt="<?php echo $row['judul']; ?>" class="gallery-image">
+                        <div class="gallery-overlay">
+                            <h3 class="gallery-title"><?php echo $row['judul']; ?></h3>
+                            <p class="gallery-description"><?php echo $row['deskripsi']; ?></p>
+                        </div>
+                    </div>
+                <?php 
+                    }
+                } else {
+                    echo "<p style='text-align:center; grid-column:1/-1;'>Belum ada foto galeri.</p>";
+                }
+                ?>
+            </div>
+        </div>
+    </section>
+    
+    <section class="faq-section" style="padding: 80px 20px; background: #fff;">
+    <div style="max-width: 900px; margin: 0 auto;">
+        <h2 class="section-title" style="font-size: 3rem; margin-bottom: 40px;">Pertanyaan yang Sering Diajukan (FAQ)</h2>
+        
+        <div id="faq-accordion">
+            <h3>Bagaimana cara menuju Bukit Sampi?</h3>
+            <div>
+                <p>Bukit Sampi dapat diakses melalui jalur darat, bisa cari bukit sampi pada google maps. Perjalanan memakan waktu sekitar 2-3 jam dengan kendaraan pribadi. Dari area parkir, pendakian ke puncak memakan waktu sekitar 1-2 jam.</p>
+            </div>
+
+            <h3>Berapa biaya masuk ke Bukit Sampi?</h3>
+            <div>
+                <p>Tiket masuk ke area Bukit Sampi sangat terjangkau, sekitar Rp 15.000 per orang. Biaya parkir kendaraan sekitar Rp 5.000 untuk motor.</p>
+            </div>
+
+            <h3>Kapan waktu terbaik untuk berkunjung?</h3>
+            <div>
+                <p>Waktu terbaik berkunjung adalah pagi hari (04.00-06.00 WITA) untuk melihat sunrise dan lautan awan. Musim kemarau (April-Oktober) lebih disarankan karena jalur lebih aman. Hindari musim hujan karena jalur bisa licin dan berbahaya.</p>
+            </div>
+
+            <h3>Apakah cocok untuk pemula?</h3>
+            <div>
+                <p>Tingkat kesulitan adalah menengah. Walaupun jarak tempuhnya relatif singkat, terdapat beberapa trek dengan tanjakan yang cukup sulit dan menantang bagi pendaki baru.</p>
+            </div>
+
+            <h3>Apa yang perlu dibawa saat mendaki?</h3>
+            <div>
+                <p>Barang yang perlu dibawa antara lain: air minum, cemilan, jaket, obat-obatan pribadi, kamera dan headlamp. Jangan lupa bawa kantong sampah!</p>
+            </div>
+
+            <h3>Apakah ada fasilitas di Bukit Sampi?</h3>
+            <div>
+                <p>Di area parkir terdapat warung sederhana. Di sepanjang jalur pendakian terdapat beberapa pos istirahat dan terdapat mata air alami.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section style="padding: 60px 20px; max-width: 1100px; margin: 0 auto;">
+        <h2 class="section-title">Apa Kata Mereka?</h2>
+        <div class="reviews-grid">
+        <div class="review-card">
+            <div style="color: #eab308; font-size: 1.4rem; margin-bottom: 10px;">★★★★★</div>
+            <p style="font-style: italic; color: #555; margin-bottom: 15px; line-height: 1.6;">"Jalurnya sangat ramah untuk pendaki pemula seperti saya. Pemandangan awannya luar biasa!"</p>
+            <h4 style="color: #1a3c34; font-weight: 600;">- Andi Saputra</h4>
+            <small style="color: #999; font-size: 0.85rem;">20/04/2026</small>
+        </div>
+        <div class="review-card">
+            <div style="color: #eab308; font-size: 1.4rem; margin-bottom: 10px;">★★★★☆</div>
+            <p style="font-style: italic; color: #555; margin-bottom: 15px; line-height: 1.6;">"Tempat camping terbaik di dekat Samarinda. Udara sangat segar dan fasilitas pos cukup membantu."</p>
+            <h4 style="color: #1a3c34; font-weight: 600;">- Siti Aminah</h4>
+            <small style="color: #999; font-size: 0.85rem;">18/04/2026</small>
+        </div>
+    </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

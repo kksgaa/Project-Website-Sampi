@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tulis Ulasan - Bukit Sampi</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-bg-review">
+
+    <nav class="navbar scrolled">
+        <div class="nav-container">
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Beranda</a></li>
+                <li class="nav-item"><a href="tentang.html" class="nav-link">Tentang</a></li>
+                <li class="nav-item"><a href="review.html" class="nav-link active">Ulasan</a></li>
+                <li class="nav-item"><a href="kontak.html" class="nav-link">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section>
+        <div class="review-form-card">
+            <div class="icon-top">★</div>
+            <h2 class="section-title" style="font-size: 2rem;">Kirim Ulasan Kamu</h2>
+            <p class="section-subtitle" style="margin-bottom: 30px;">Ceritakan Pengalaman atau ulasan kamu tentang Bukit Sampi </p>
+
+            <form method="POST" action="">
+                <div class="form-group">
+                    <label>Nama Anda</span></label>
+                    <input type="text" name="nama" id="rev-name" placeholder="Masukkan nama lengkap" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Penilaian Anda</span></label>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div class="star-rating-input" id="star-rating">
+                            <button type="button" class="star-btn" data-value="1"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></button>
+                            <button type="button" class="star-btn" data-value="2"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></button>
+                            <button type="button" class="star-btn" data-value="3"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></button>
+                            <button type="button" class="star-btn" data-value="4"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></button>
+                            <button type="button" class="star-btn" data-value="5"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></button>
+                        </div>
+                        <span id="rating-text" style="font-weight: 600; color: #aaa; font-size: 1rem;">0 / 5</span>
+                    </div>
+                    <input type="hidden" name="rating" id="rev-rating" value="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Ulasan Anda</span></label>
+                    <textarea name="teks" id="rev-text" rows="4" placeholder="Bagikan pengalaman Anda..." required></textarea>
+                    <div class="char-counter">
+                        <span id="char-count" style="color: red;">0 karakter</span>
+                        <span>Min 20 chars</span>
+                    </div>
+                </div>
+
+                <button type="submit" name="submit_review" id="submit-review-btn" class="btn-submit-review" disabled>Kirim Ulasan</button>
+            </form>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
